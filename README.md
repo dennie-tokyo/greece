@@ -78,8 +78,8 @@ cd greece-release-work
 cp src/.env.production src/.env
 ```
 
-##### 5.1.2.2. APP_KEYの扱い
-作成した `src/.env` ファイルにローカル環境用 `APP_KEY` の値を設定します。<br>
+##### 5.1.2.2. APP_KEYの設定
+作成した `src/.env` ファイルに既存の本番用 `APP_KEY` の値を設定します。
 `APP_KEY`キーの値は下記を参照して下さい。
 
 ```sh
@@ -115,11 +115,12 @@ docker run --rm \
 ```
 
 #### 5.1.4. リリース資材の圧縮
+本番用の `.env` と `vendor` を含めて、ローカルPCでリリース資材を圧縮します。
 
 ```sh
 COPYFILE_DISABLE=1 tar --no-xattrs \
-  --exclude='./.env' \
   --exclude='./.env.example' \
+  --exclude='./.env.production' \
   --exclude='./node_modules' \
   --exclude='./storage/logs/?*' \
   --exclude='./storage/framework/cache/data/?*' \
@@ -164,7 +165,7 @@ cd greece_deploy
 mkdir greece_release
 tar -xzf greece-release.tar.gz -C greece_release
 cd greece_release
-test -f .env
+test -s .env && test -f vendor/autoload.php
 ```
 
 #### 5.3.3. バックアップ
