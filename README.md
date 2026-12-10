@@ -83,7 +83,7 @@ cp src/.env.production src/.env
 `APP_KEY`キーの値は下記を参照して下さい。
 
 ```sh
-/Volumes/HDPH-UT/02_local/01_self_work/03_dennie_labo/03_dennie_trip/10_norway/00_others/app_key.txt
+/Volumes/HDPH-UT/02_local/01_self_work/03_dennie_labo/03_dennie_trip/11_greece/00_others/app_key.txt
 ```
 
 ##### 5.1.2.3. パーミッションの設定
