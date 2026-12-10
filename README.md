@@ -96,7 +96,7 @@ chmod 600 src/.env
 Docker Desktopを起動し、以下を実行します。
 
 ```sh
-docker build --build-arg PHP_VERSION=8.5 -t greece-release-builder .
+docker build --build-arg PHP_VERSION=8.3.37 -t greece-release-builder .
 mkdir -p src/storage/framework/cache/data src/storage/framework/sessions src/storage/framework/views src/storage/logs src/bootstrap/cache
 ```
 
